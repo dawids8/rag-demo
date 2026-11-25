@@ -7,6 +7,7 @@ from similarity import search
 
 
 def main():
+    # print(evaluate(3))
     folder = Path("./data/handbook").glob("[0-9]*.md")
     chunks: list[Chunk] = []
 
@@ -17,7 +18,8 @@ def main():
     chunks = [c for c in chunks if not c.archived]
     model = SentenceTransformer("BAAI/bge-small-en-v1.5")
     vectors = model.encode([c.text for c in chunks]).tolist()
-    q = model.encode("what's remote work stipends and how to claim them").tolist()
+
+    q = model.encode("How are employees below their salary band handled?").tolist()
 
     for i, score in search(q, vectors, k=3):
         print(f"{score:.3f}  {chunks[i].id}")
