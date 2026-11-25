@@ -1,21 +1,26 @@
+from pathlib import Path
+
 from sentence_transformers import SentenceTransformer
 
-from similarity import cosine
+from chunking import Chunk, chunk_markdown
+from similarity import search
 
 
 def main():
-    model = SentenceTransformer("BAAI/bge-small-en-v1.5")
-    texts = [
-        "How do I restart a pod?",
-        "Steps to reboot a Kubernetes pod",
-        "Best pizza in New Jersey",
-    ]
+    folder = Path("./data/handbook").glob("[0-9]*.md")
+    chunks: list[Chunk] = []
 
-    vectors = model.encode(texts)
-    print(len(vectors[0]))
-    print("0–1", cosine(vectors[0], vectors[1]))  # restart pod  vs  reboot pod
-    print("0–2", cosine(vectors[0], vectors[2]))  # restart pod  vs  pizza
-    print("1–2", cosine(vectors[1], vectors[2]))  # reboot pod   vs  pizza
+    for file in folder:
+        markdown = file.read_text(encoding="utf-8")
+        chunks.extend(chunk_markdown(file.name, markdown))
+
+    chunks = [c for c in chunks if not c.archived]
+    model = SentenceTransformer("BAAI/bge-small-en-v1.5")
+    vectors = model.encode([c.text for c in chunks]).tolist()
+    q = model.encode("what's remote work stipends and how to claim them").tolist()
+
+    for i, score in search(q, vectors, k=3):
+        print(f"{score:.3f}  {chunks[i].id}")
 
 
 if __name__ == "__main__":

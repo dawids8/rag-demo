@@ -13,7 +13,7 @@ def cosine(a: Sequence[float], b: Sequence[float]) -> float:
 
 def search(
     query: Sequence[float], chunks: Sequence[Sequence[float]], k: int
-) -> list[int]:
+) -> list[tuple[int, float]]:
     arr = [(cosine(query, chunk), i) for i, chunk in enumerate(chunks)]
     arr.sort(key=lambda x: x[0], reverse=True)
-    return [x[1] for x in arr[:k]]
+    return [(i, score) for score, i in arr[:k]]
