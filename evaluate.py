@@ -1,10 +1,10 @@
 from dataclasses import dataclass
-from pathlib import Path
+from statistics import mean
 
 from sentence_transformers import SentenceTransformer
 
-from chunking import Chunk, chunk_markdown
 from eval_set import EVAL
+from load_chunks import load_chunks
 from similarity import search
 
 
@@ -14,28 +14,36 @@ class Eval:
     expected_chunk_ids: list[str]
 
 
-def evaluate(recall: int) -> list[bool]:
-    res = []
+@dataclass
+class EvalResult:
+    question: str
+    expected: list[str]
+    received: list[str]
 
-    folder = Path("./data/handbook").glob("[0-9]*.md")
-    chunks: list[Chunk] = []
 
-    for file in folder:
-        markdown = file.read_text(encoding="utf-8")
-        chunks.extend(chunk_markdown(file.name, markdown))
+MAX_K = 5
 
-    chunks = [c for c in chunks if not c.archived]
+
+def run_eval() -> list[EvalResult]:
+    """Embed everything once, search each question once with MAX_K."""
+    chunks = load_chunks()
+
     model = SentenceTransformer("BAAI/bge-small-en-v1.5")
     vectors = model.encode([c.text for c in chunks]).tolist()
 
+    results = []
     for item in EVAL:
         question = item["q"]
-        expected = item["expected"]
-        encoded = model.encode(question).tolist()
-        search_result = search(encoded, vectors, k=recall)
+        q_vec = model.encode(question).tolist()
+        top = search(q_vec, vectors, k=MAX_K)
+        recieved = [chunks[i].id for i, _ in top]
 
-        chunk_ids = [chunks[idx].id for idx, _ in search_result]
+        results.append(EvalResult(question, item["expected"], recieved))
+    return results
 
-        res.append(all(x in chunk_ids for x in expected))
 
-    return res
+def recall_at(results: list[EvalResult], k: int) -> float:
+    """Average share of expected chunks found in the top k."""
+    return mean(
+        sum(x in r.received[:k] for x in r.expected) / len(r.expected) for r in results
+    )
