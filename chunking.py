@@ -15,6 +15,26 @@ class Chunk:
     archived: bool
 
 
+def is_table(text: str) -> bool:
+    return bool(re.search(r"^\s*\|.+\|\s*$", text, re.MULTILINE))
+
+
+def table_to_sentences(table: str) -> str:
+    rows = [
+        [cell.strip() for cell in line.strip().strip("|").split("|")]
+        for line in table.strip().splitlines()
+        if line.strip()
+    ]
+
+    headers = rows[0]
+
+    return "\n".join(
+        ", ".join(f"{header}: {value}" for header, value in zip(headers, value_row))
+        + "."
+        for value_row in rows[2:]
+    )
+
+
 def chunk_markdown(source: str, markdown: str) -> list[Chunk]:
     chunks = []
     file_name = source.split(".")[0].strip()
@@ -33,6 +53,12 @@ def chunk_markdown(source: str, markdown: str) -> list[Chunk]:
             page_title = title
             header = "Intro"
             is_archived = "ARCHIVED" in page_title
+
+        if not text:
+            continue
+
+        if is_table(text):
+            text = table_to_sentences(text)
 
         text = page_title + " > " + header + " " + text
         normalized_id = file_name + "#" + slugify(header)

@@ -30,6 +30,14 @@ EVAL = [
         ],
     },
     {
+        "q": "When promotions happen?",
+        "expected": ["12-promotions#when-promotions-happen"],
+    },
+    {
+        "q": "When performance reviews happen?",
+        "expected": ["11-performance-reviews#intro"],
+    },
+    {
         "q": "Do fully remote workes need to visit office?",
         "expected": ["09-remote-work#travel-to-the-office"],
     },
