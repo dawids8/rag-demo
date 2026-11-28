@@ -25,11 +25,10 @@ def idf_table(chunk_texts: list[str]) -> dict[str, float]:
 
 
 def words_per_chunk(query: str, chunk_texts: list[str]) -> dict[int, dict[str, int]]:
-    """for each chunk, get word and freq for query words only"""
+    """for each chunk, get word and its freq for query words/tokens"""
     freq = {}
-    split_query = tokenize(
-        query
-    )  # get tokens instead of doing split which may corrupt if wrongly done
+    # get tokens instead of doing split which may corrupt if wrongly done
+    split_query = tokenize(query)
 
     for i, chunk in enumerate(chunk_texts):
         # Counter takes iterable which if sting then counts chars, so if we tokenize
