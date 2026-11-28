@@ -11,7 +11,7 @@ def cosine(a: Sequence[float], b: Sequence[float]) -> float:
     return dot_prod / (a_len * b_len)
 
 
-def search(
+def cosine_search(
     query: Sequence[float], chunks: Sequence[Sequence[float]], k: int
 ) -> list[tuple[int, float]]:
     arr = [(cosine(query, chunk), i) for i, chunk in enumerate(chunks)]

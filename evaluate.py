@@ -5,7 +5,7 @@ from sentence_transformers import SentenceTransformer
 
 from eval_set import EVAL
 from load_chunks import load_chunks
-from similarity import search
+from similarity import cosine_search
 
 
 @dataclass
@@ -35,7 +35,7 @@ def run_eval() -> list[EvalResult]:
     for item in EVAL:
         question = item["q"]
         q_vec = model.encode(question).tolist()
-        top = search(q_vec, vectors, k=MAX_K)
+        top = cosine_search(q_vec, vectors, k=MAX_K)
         recieved = [chunks[i].id for i, _ in top]
 
         results.append(EvalResult(question, item["expected"], recieved))
