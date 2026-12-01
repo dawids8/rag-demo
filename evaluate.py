@@ -1,4 +1,6 @@
+import json
 from dataclasses import dataclass
+from pathlib import Path
 from statistics import mean
 
 from sentence_transformers import SentenceTransformer
@@ -29,13 +31,23 @@ MAX_K = 5
 METHODS = ("cosine", "bm25", "hybrid")
 
 
-def run_eval(method: str = "cosine") -> list[EvalResult]:
+def run_eval(method: str = "cosine", is_contextual: bool = True) -> list[EvalResult]:
     """Embed everything once, search each question once with MAX_K using `method`."""
     if method not in METHODS:
         raise ValueError(f"unknown method {method!r}, expected one of {METHODS}")
 
     chunks = load_chunks()
     texts = [c.text for c in chunks]
+
+    if is_contextual:
+        ctx = {
+            x["id"]: x
+            for x in json.loads(Path("data/contexts.json").read_text(encoding="utf-8"))
+        }
+        texts = [
+            f"{ctx[c.id]['context']}\n{c.text}\nKeywords: {', '.join(ctx[c.id]['keywords'])}"
+            for c in chunks
+        ]
 
     model = SentenceTransformer("BAAI/bge-small-en-v1.5")
     vectors = model.encode(texts).tolist()

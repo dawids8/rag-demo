@@ -1,4 +1,6 @@
+import json
 import os
+from dataclasses import asdict
 from pathlib import Path
 
 from anthropic import Anthropic
@@ -30,7 +32,7 @@ class ChunkSchema(BaseModel):
 def contextualize(page_text: str, chunk_text: str) -> ChunkSchema:
     response = client.messages.parse(
         model="claude-haiku-5-5",
-        max_tokens=150,
+        max_tokens=2048,  # at 140 it was cutting off
         system=[
             {"type": "text", "text": INSTRUCTIONS},
             {
@@ -43,23 +45,38 @@ def contextualize(page_text: str, chunk_text: str) -> ChunkSchema:
         output_format=ChunkSchema,
     )
 
-    print(response.usage)
     if response.parsed_output is None:
         raise RuntimeError(f"no valid output (stop_reason={response.stop_reason})")
 
     return response.parsed_output
 
 
-def main():
+def contextualize_to_file():
+    path = Path("data/contexts.json")
+    if path.exists():
+        print("data/contexts.json file already exists")
+        return
+
     chunks = load_chunks()
+    page_texts = {}
 
-    file_name = "03-compensation-bands.md"
-    comp_bands_chunks = [chunk for chunk in chunks if chunk.source == file_name]
-    page_text = Path(f"data/handbook/{file_name}").read_text(encoding="utf-8")
+    for chunk in chunks:
+        chunk_source = chunk.source
+        if chunk_source not in page_texts:
+            page_texts[chunk_source] = Path(f"data/handbook/{chunk_source}").read_text(
+                encoding="utf-8"
+            )
 
-    ctx = contextualize(page_text, comp_bands_chunks[2].text)
-    print(ctx.context)
-    print(ctx.keywords)
+        res = contextualize(page_texts[chunk_source], chunk.text)
+        chunk.context = res.context
+        chunk.keywords = res.keywords
+
+    with open("data/contexts.json", "w", encoding="utf-8") as file:
+        json.dump(chunks, file, default=asdict, indent=4)
+
+
+def main():
+    contextualize_to_file()
 
 
 if __name__ == "__main__":

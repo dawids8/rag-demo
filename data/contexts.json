@@ -1,0 +1,926 @@
+[
+    {
+        "id": "09-remote-work#hybrid-by-default",
+        "source": "09-remote-work.md",
+        "text": "Remote Work > Hybrid by default Employees assigned to the Riverton or Lakeport office work in a hybrid model: at least 2 days a\nweek in the office, on days agreed with their team.",
+        "archived": false,
+        "context": "This chunk from the Remote Work policy's \"Hybrid by default\" section states that employees assigned to the Riverton or Lakeport offices must work a hybrid schedule of at least 2 office days per week, on days agreed with their team.",
+        "keywords": [
+            "hybrid work",
+            "Riverton office",
+            "Lakeport office",
+            "office attendance",
+            "2 days a week",
+            "hybrid by default",
+            "remote work policy",
+            "team scheduling"
+        ]
+    },
+    {
+        "id": "09-remote-work#fully-remote",
+        "source": "09-remote-work.md",
+        "text": "Remote Work > Fully remote Working fully remote requires approval from your director. Approved fully remote employees must\nlive in a US state where Harborline is registered to employ people (see the HR portal for the\ncurrent list).",
+        "archived": false,
+        "context": "This chunk is from the Remote Work policy's \"Fully remote\" section, explaining that fully remote work needs director approval and that employees must live in a US state where Harborline is registered to employ people.",
+        "keywords": [
+            "fully remote",
+            "remote work approval",
+            "director approval",
+            "US state registration",
+            "Harborline employment",
+            "remote work policy",
+            "HR portal"
+        ]
+    },
+    {
+        "id": "09-remote-work#remote-work-stipends",
+        "source": "09-remote-work.md",
+        "text": "Remote Work > Remote work stipends - A one-time home office stipend of $600.\n- A monthly internet stipend of $50.\n\nWho can receive these stipends, and how to claim them, is described under \"Remote equipment\" in\nthe Expenses policy.",
+        "archived": false,
+        "context": "This chunk, from the Remote Work policy's section on remote work stipends, lists the one-time $600 home office stipend and the monthly $50 internet stipend, and points readers to the Expenses policy's \"Remote equipment\" section for eligibility and claim instructions.",
+        "keywords": [
+            "remote work stipends",
+            "home office stipend",
+            "internet stipend",
+            "$600",
+            "$50",
+            "remote equipment",
+            "Expenses policy",
+            "claim stipends",
+            "eligibility"
+        ]
+    },
+    {
+        "id": "09-remote-work#travel-to-the-office",
+        "source": "09-remote-work.md",
+        "text": "Remote Work > Travel to the office Fully remote employees are expected to visit their home office at least twice a year for team\nevents. Travel for these visits is covered under the Expenses policy.",
+        "archived": false,
+        "context": "This chunk, from the Remote Work policy's 'Travel to the office' section, states that fully remote employees must visit their home office at least twice a year for team events and that such travel is covered under the Expenses policy.",
+        "keywords": [
+            "fully remote",
+            "travel to the office",
+            "home office visits",
+            "twice a year",
+            "team events",
+            "travel reimbursement",
+            "Expenses policy",
+            "remote work policy"
+        ]
+    },
+    {
+        "id": "08-parental-leave#intro",
+        "source": "08-parental-leave.md",
+        "text": "Parental Leave > Intro Parental leave is paid time off after the birth, adoption or foster placement of a child.",
+        "archived": false,
+        "context": "This chunk is the introductory definition at the top of the Parental Leave policy, stating that parental leave is paid time off following the birth, adoption, or foster placement of a child, before the document details leave amounts, eligibility, and return-to-work rules.",
+        "keywords": [
+            "parental leave",
+            "paid time off",
+            "birth",
+            "adoption",
+            "foster placement",
+            "child",
+            "leave policy",
+            "introduction"
+        ]
+    },
+    {
+        "id": "08-parental-leave#how-much-parental-leave-you-get",
+        "source": "08-parental-leave.md",
+        "text": "Parental Leave > How much parental leave you get - **Primary caregiver:** 16 weeks of fully paid leave.\n- **Secondary caregiver:** 8 weeks of fully paid leave.\n\nLeave must be taken within 12 months of the birth or placement. It can be taken in up to two\nblocks.",
+        "archived": false,
+        "context": "This chunk is from the Parental Leave policy and specifies how much fully paid leave primary and secondary caregivers receive, along with the 12-month deadline and the two-block limit for taking it.",
+        "keywords": [
+            "parental leave",
+            "primary caregiver",
+            "secondary caregiver",
+            "16 weeks",
+            "8 weeks",
+            "fully paid leave",
+            "12 months",
+            "two blocks"
+        ]
+    },
+    {
+        "id": "08-parental-leave#eligibility",
+        "source": "08-parental-leave.md",
+        "text": "Parental Leave > Eligibility You are eligible after 6 months of employment.",
+        "archived": false,
+        "context": "This chunk from the Parental Leave policy specifies the eligibility requirement: an employee must complete 6 months of employment before qualifying for parental leave, and it appears under the Eligibility section following the description of leave amounts for primary and secondary caregivers.",
+        "keywords": [
+            "parental leave",
+            "eligibility",
+            "6 months of employment",
+            "qualification requirement",
+            "employment tenure",
+            "parental leave eligibility"
+        ]
+    },
+    {
+        "id": "08-parental-leave#combining-with-other-leave",
+        "source": "08-parental-leave.md",
+        "text": "Parental Leave > Combining with other leave You may add up to 10 days of PTO directly before or after parental leave. Sick leave cannot be\nused to extend parental leave.",
+        "archived": false,
+        "context": "This chunk is from the Parental Leave policy, in the section on combining parental leave with other leave, and explains that up to 10 days of PTO can be added before or after parental leave while sick leave cannot be used to extend it.",
+        "keywords": [
+            "parental leave",
+            "combining leave",
+            "PTO",
+            "10 days",
+            "sick leave",
+            "extend parental leave",
+            "time off policy"
+        ]
+    },
+    {
+        "id": "08-parental-leave#returning-to-work",
+        "source": "08-parental-leave.md",
+        "text": "Parental Leave > Returning to work For the first two weeks after returning, you may work 60% of your normal hours at full pay.",
+        "archived": false,
+        "context": "This chunk is from the Returning to work section of the Parental Leave policy, describing a reduced-hours option for the first two weeks after an employee comes back from parental leave.",
+        "keywords": [
+            "parental leave",
+            "returning to work",
+            "60% hours",
+            "full pay",
+            "reduced schedule",
+            "first two weeks",
+            "phased return"
+        ]
+    },
+    {
+        "id": "03-compensation-bands#intro",
+        "source": "03-compensation-bands.md",
+        "text": "Compensation Bands > Intro Each level has a salary band with a minimum, a midpoint and a maximum. Bands are reviewed every\nJanuary and published to all employees.",
+        "archived": false,
+        "context": "This chunk is the introduction to the Compensation Bands document, explaining that each job level has a salary band defined by minimum, midpoint, and maximum values and that bands are reviewed annually in January and shared with all employees, before the detailed 2026 band table and compa-ratio, equity adjustment, and above-maximum sections.",
+        "keywords": [
+            "compensation bands",
+            "salary band",
+            "minimum midpoint maximum",
+            "salary band review January",
+            "published to employees",
+            "compensation levels introduction"
+        ]
+    },
+    {
+        "id": "03-compensation-bands#2026-salary-bands-all-us-locations",
+        "source": "03-compensation-bands.md",
+        "text": "Compensation Bands > 2026 salary bands (all US locations) Level: L1, Minimum: $70,000, Midpoint: $82,500, Maximum: $95,000.\nLevel: L2, Minimum: $90,000, Midpoint: $105,000, Maximum: $120,000.\nLevel: L3, Minimum: $115,000, Midpoint: $132,500, Maximum: $150,000.\nLevel: L4, Minimum: $150,000, Midpoint: $167,500, Maximum: $185,000.\nLevel: L5, Minimum: $180,000, Midpoint: $205,000, Maximum: $230,000.\nLevel: L6, Minimum: $225,000, Midpoint: $257,500, Maximum: $290,000.",
+        "archived": false,
+        "context": "This chunk from the Compensation Bands section gives the 2026 salary band figures (minimum, midpoint, and maximum) for levels L1 through L6 at all US locations, as published in the annual January band review.",
+        "keywords": [
+            "2026 salary bands",
+            "compensation bands",
+            "L1 L2 L3 L4 L5 L6",
+            "salary minimum midpoint maximum",
+            "US locations",
+            "pay ranges by level"
+        ]
+    },
+    {
+        "id": "03-compensation-bands#compa-ratio",
+        "source": "03-compensation-bands.md",
+        "text": "Compensation Bands > Compa-ratio An employee's compa-ratio is their base salary divided by the midpoint of their band. A\ncompa-ratio of 1.00 means the salary is exactly at the midpoint; 0.90 means 10% below it.\nCompa-ratio is used in the merit guidelines.",
+        "archived": false,
+        "context": "This chunk is from the Compensation Bands document's Compa-ratio section, defining how an employee's base salary is compared to the midpoint of their salary band and noting that the metric is used in the merit guidelines.",
+        "keywords": [
+            "compa-ratio",
+            "compensation bands",
+            "midpoint",
+            "base salary",
+            "merit guidelines",
+            "salary band",
+            "equity adjustment"
+        ]
+    },
+    {
+        "id": "03-compensation-bands#equity-adjustments",
+        "source": "03-compensation-bands.md",
+        "text": "Compensation Bands > Equity adjustments An employee whose salary is below the minimum of their band receives an equity adjustment that\nraises their salary to the band minimum. Equity adjustments are made in the month after the\ngap is found and are not taken from the merit budget. They do not count toward the merit cap.",
+        "archived": false,
+        "context": "This chunk is from the Compensation Bands document, in the Equity adjustments section, and explains how employees paid below their band minimum are raised to that minimum, and how these adjustments are timed and budgeted separately from merit increases.",
+        "keywords": [
+            "equity adjustment",
+            "salary band minimum",
+            "compensation bands",
+            "merit budget",
+            "merit cap",
+            "below band minimum",
+            "salary adjustment timing"
+        ]
+    },
+    {
+        "id": "03-compensation-bands#above-the-band-maximum",
+        "source": "03-compensation-bands.md",
+        "text": "Compensation Bands > Above the band maximum Salaries above the band maximum are not reduced, but such employees receive merit increases as\na one-time lump sum instead of a base salary increase.",
+        "archived": false,
+        "context": "This chunk is from the Compensation Bands document, in the section on salaries above the band maximum, and explains that employees paid above their band's maximum keep their salary but receive merit increases as one-time lump sums rather than base salary increases.",
+        "keywords": [
+            "band maximum",
+            "above the band maximum",
+            "merit increase",
+            "one-time lump sum",
+            "base salary increase",
+            "compensation bands",
+            "salary bands",
+            "merit"
+        ]
+    },
+    {
+        "id": "07-sick-leave#intro",
+        "source": "07-sick-leave.md",
+        "text": "Sick Leave > Intro Sick leave is paid time off when you, or a family member you care for, are ill or need medical\ncare. It is a separate bank from PTO.",
+        "archived": false,
+        "context": "This chunk is the introduction to the Sick Leave policy, defining sick leave as paid time off for the employee or a family member's illness or medical care, and noting it is separate from PTO.",
+        "keywords": [
+            "sick leave",
+            "paid time off",
+            "PTO",
+            "family member",
+            "medical care",
+            "illness",
+            "sick leave policy introduction"
+        ]
+    },
+    {
+        "id": "07-sick-leave#how-much-sick-leave-you-get",
+        "source": "07-sick-leave.md",
+        "text": "Sick Leave > How much sick leave you get Every employee receives 10 sick days per calendar year, available from the first day of\nemployment. Sick days do not depend on years of service.",
+        "archived": false,
+        "context": "This chunk is from the Sick Leave policy section, under the subsection on how much sick leave employees receive, stating that every employee gets 10 sick days per calendar year from their first day regardless of years of service.",
+        "keywords": [
+            "sick leave",
+            "10 sick days",
+            "calendar year",
+            "first day of employment",
+            "years of service",
+            "sick leave entitlement"
+        ]
+    },
+    {
+        "id": "07-sick-leave#carryover",
+        "source": "07-sick-leave.md",
+        "text": "Sick Leave > Carryover Unused sick days do not carry over. Your balance resets to 10 days on January 1.",
+        "archived": false,
+        "context": "This chunk is from the Sick Leave policy document, in the Carryover section, and explains that unused sick days expire rather than rolling into the next year, with the balance resetting to 10 days on January 1.",
+        "keywords": [
+            "sick leave",
+            "carryover",
+            "unused sick days",
+            "reset",
+            "January 1",
+            "10 days",
+            "sick day balance",
+            "annual reset",
+            "sick leave policy"
+        ]
+    },
+    {
+        "id": "07-sick-leave#notes-from-a-doctor",
+        "source": "07-sick-leave.md",
+        "text": "Sick Leave > Notes from a doctor You do not need a doctor's note for short absences. A note is required after 3 consecutive\nsick days.",
+        "archived": false,
+        "context": "This chunk is from the Sick Leave policy section 'Notes from a doctor', stating when a doctor's note is required: not for short absences, but after 3 consecutive sick days.",
+        "keywords": [
+            "sick leave",
+            "doctor's note",
+            "medical note",
+            "consecutive sick days",
+            "short absences",
+            "documentation requirement",
+            "sick days policy"
+        ]
+    },
+    {
+        "id": "07-sick-leave#if-you-run-out",
+        "source": "07-sick-leave.md",
+        "text": "Sick Leave > If you run out If you use all 10 sick days, further absences for illness are taken from your PTO balance.\nLong-term illness is covered by the short-term disability benefit; contact HR.",
+        "archived": false,
+        "context": "This chunk is from the Sick Leave policy section 'If you run out', explaining that after the 10 annual sick days are exhausted, further illness absences draw from PTO and long-term illness is handled through short-term disability via HR.",
+        "keywords": [
+            "sick leave",
+            "run out",
+            "10 sick days",
+            "PTO balance",
+            "long-term illness",
+            "short-term disability",
+            "HR"
+        ]
+    },
+    {
+        "id": "10-expenses#intro",
+        "source": "10-expenses.md",
+        "text": "Expenses > Intro Harborline reimburses reasonable business expenses. Submit every expense in the expense tool\nwith a receipt within 30 days.",
+        "archived": false,
+        "context": "This chunk is the introductory section of the Expenses policy, stating that Harborline reimburses reasonable business expenses and that every expense must be submitted in the expense tool with a receipt within 30 days.",
+        "keywords": [
+            "expenses",
+            "reimbursement",
+            "Harborline",
+            "receipt",
+            "30 days",
+            "expense tool",
+            "submission deadline",
+            "business expenses"
+        ]
+    },
+    {
+        "id": "10-expenses#approval-thresholds",
+        "source": "10-expenses.md",
+        "text": "Expenses > Approval thresholds Amount: Under $500, Approved by: Your manager.\nAmount: $500 to $2,500, Approved by: Your director.\nAmount: Over $2,500, Approved by: Your VP.",
+        "archived": false,
+        "context": "This chunk is from the Expenses policy's Approval thresholds table, specifying which approver (manager, director, or VP) signs off on an expense based on its amount, from under $500 up to over $2,500.",
+        "keywords": [
+            "expense approval thresholds",
+            "expense approver",
+            "manager approval under $500",
+            "director approval $500 to $2,500",
+            "VP approval over $2,500",
+            "expense reimbursement approval",
+            "Harborline expenses"
+        ]
+    },
+    {
+        "id": "10-expenses#travel",
+        "source": "10-expenses.md",
+        "text": "Expenses > Travel - Meals while travelling: up to $75 per day.\n- Hotels: standard rooms only; book through the travel portal.\n- Flights: economy class for flights under 6 hours.",
+        "archived": false,
+        "context": "This chunk is from the Expenses policy section on Travel, covering per-day meal limits, standard hotel room booking through the travel portal, and economy class flight rules for flights under 6 hours.",
+        "keywords": [
+            "travel expenses",
+            "meal limit $75 per day",
+            "hotel standard rooms",
+            "travel portal booking",
+            "economy class flights",
+            "flights under 6 hours",
+            "expense policy"
+        ]
+    },
+    {
+        "id": "10-expenses#remote-equipment",
+        "source": "10-expenses.md",
+        "text": "Expenses > Remote equipment The home office stipend and the internet stipend are available only to employees with an\napproved fully remote arrangement, and only after they complete their 90-day probation period.\nHybrid employees are not eligible. Claim the home office stipend once, with receipts; the\ninternet stipend is paid automatically with payroll each month.",
+        "archived": false,
+        "context": "This chunk is from the Expenses document's Remote equipment section, explaining that the home office and internet stipends are limited to fully remote employees who have completed their 90-day probation, excluding hybrid staff, and describing how each stipend is claimed or paid.",
+        "keywords": [
+            "home office stipend",
+            "internet stipend",
+            "remote equipment",
+            "fully remote arrangement",
+            "90-day probation",
+            "hybrid employees not eligible",
+            "expenses",
+            "payroll"
+        ]
+    },
+    {
+        "id": "10-expenses#not-reimbursed",
+        "source": "10-expenses.md",
+        "text": "Expenses > Not reimbursed Personal entertainment, fines, and upgrades (seat, room or class) are not reimbursed.",
+        "archived": false,
+        "context": "This chunk is from the Expenses policy's 'Not reimbursed' section, listing the categories of personal entertainment, fines, and seat, room, or class upgrades that Harborline will not reimburse, following the travel and remote equipment rules.",
+        "keywords": [
+            "expenses",
+            "not reimbursed",
+            "personal entertainment",
+            "fines",
+            "upgrades",
+            "seat upgrade",
+            "room upgrade",
+            "class upgrade",
+            "travel policy",
+            "reimbursement exclusions"
+        ]
+    },
+    {
+        "id": "11-performance-reviews#intro",
+        "source": "11-performance-reviews.md",
+        "text": "Performance Reviews > Intro Performance reviews happen twice a year:\n\n- **Mid-year review** in August: feedback only, no rating.\n- **Year-end review** in January: feedback and a rating.",
+        "archived": false,
+        "context": "This chunk is the introduction to the Performance Reviews section, describing the two annual review cycles: a mid-year review in August with feedback only, and a year-end review in January with feedback and a rating.",
+        "keywords": [
+            "performance reviews",
+            "mid-year review",
+            "year-end review",
+            "August",
+            "January",
+            "feedback",
+            "rating"
+        ]
+    },
+    {
+        "id": "11-performance-reviews#ratings",
+        "source": "11-performance-reviews.md",
+        "text": "Performance Reviews > Ratings Rating: 5, Name: Exceptional, Meaning: Far exceeded expectations for the level.\nRating: 4, Name: Exceeds, Meaning: Exceeded expectations in most areas.\nRating: 3, Name: Meets, Meaning: Fully met expectations for the level.\nRating: 2, Name: Partially Meets, Meaning: Met some expectations; improvement needed.\nRating: 1, Name: Below, Meaning: Did not meet expectations.",
+        "archived": false,
+        "context": "This chunk is from the Ratings section of the Performance Reviews document, listing the five rating levels (5 Exceptional through 1 Below) and their meanings used in year-end reviews.",
+        "keywords": [
+            "performance ratings",
+            "rating scale",
+            "Exceptional",
+            "Exceeds",
+            "Meets",
+            "Partially Meets",
+            "Below",
+            "year-end review",
+            "performance review"
+        ]
+    },
+    {
+        "id": "11-performance-reviews#calibration",
+        "source": "11-performance-reviews.md",
+        "text": "Performance Reviews > Calibration Managers propose ratings, and then each department holds calibration meetings to make ratings\nconsistent across teams. Final ratings are shared with employees by January 31.",
+        "archived": false,
+        "context": "This chunk, from the Calibration section of the Performance Reviews document, explains that managers propose year-end ratings which departments then align in calibration meetings for consistency across teams, with final ratings shared with employees by January 31.",
+        "keywords": [
+            "calibration",
+            "performance reviews",
+            "ratings",
+            "calibration meetings",
+            "managers propose ratings",
+            "consistency across teams",
+            "January 31",
+            "year-end review",
+            "final ratings"
+        ]
+    },
+    {
+        "id": "11-performance-reviews#how-ratings-are-used",
+        "source": "11-performance-reviews.md",
+        "text": "Performance Reviews > How ratings are used The year-end rating is used in the merit cycle and when deciding equity refresh grants. An\nemployee with a rating of 1 is placed on a performance improvement plan.",
+        "archived": false,
+        "context": "This chunk is from the Performance Reviews policy, in the section on how ratings are used, and explains that the year-end rating feeds into merit increases and equity refresh grants, and that a rating of 1 triggers a performance improvement plan.",
+        "keywords": [
+            "performance reviews",
+            "year-end rating",
+            "merit cycle",
+            "equity refresh grants",
+            "performance improvement plan",
+            "rating of 1",
+            "how ratings are used"
+        ]
+    },
+    {
+        "id": "14-it-security#accounts",
+        "source": "14-it-security.md",
+        "text": "IT and Security > Accounts - Use multi-factor authentication (MFA) on every company account.\n- Passwords must be at least 14 characters. Use the company password manager.\n- Never share accounts or passwords, even with IT.",
+        "archived": false,
+        "context": "This chunk is from the Accounts section of the IT and Security document, and it sets the company's rules for account protection: multi-factor authentication, minimum password length of 14 characters, use of the company password manager, and a ban on sharing accounts or passwords.",
+        "keywords": [
+            "multi-factor authentication",
+            "MFA",
+            "password policy",
+            "14 characters",
+            "password manager",
+            "account sharing",
+            "IT and Security",
+            "Accounts"
+        ]
+    },
+    {
+        "id": "14-it-security#laptops",
+        "source": "14-it-security.md",
+        "text": "IT and Security > Laptops Every employee receives a company laptop. Laptops are replaced every 3 years. Personal devices\nmay be used only for email and chat through the approved mobile app.",
+        "archived": false,
+        "context": "This chunk is from the 'Laptops' section of the 'IT and Security' document, explaining that every employee is issued a company laptop replaced every 3 years and that personal devices are limited to email and chat via the approved mobile app.",
+        "keywords": [
+            "company laptop",
+            "laptop replacement",
+            "3 years",
+            "personal devices",
+            "approved mobile app",
+            "email and chat",
+            "IT and Security",
+            "Laptops"
+        ]
+    },
+    {
+        "id": "14-it-security#lost-or-stolen-devices",
+        "source": "14-it-security.md",
+        "text": "IT and Security > Lost or stolen devices Report a lost or stolen device to security@harborline.example within 24 hours, even if you\nexpect to find it. IT will lock the device remotely.",
+        "archived": false,
+        "context": "This chunk is from the 'IT and Security' document, in the 'Lost or stolen devices' section, and explains that employees must report a lost or stolen device to security@harborline.example within 24 hours, and that IT will remotely lock the device.",
+        "keywords": [
+            "lost device",
+            "stolen device",
+            "report",
+            "security@harborline.example",
+            "24 hours",
+            "remote lock",
+            "IT and Security",
+            "lost or stolen devices"
+        ]
+    },
+    {
+        "id": "14-it-security#phishing",
+        "source": "14-it-security.md",
+        "text": "IT and Security > Phishing Forward suspicious emails to phishing@harborline.example and then delete them. Do not click\nlinks or open attachments in a suspicious email.",
+        "archived": false,
+        "context": "This chunk is from the Phishing section of the IT and Security document, explaining how employees should report suspicious emails to phishing@harborline.example and avoid clicking links or opening attachments in them.",
+        "keywords": [
+            "phishing",
+            "suspicious email",
+            "phishing@harborline.example",
+            "forward and delete",
+            "links and attachments",
+            "IT and Security",
+            "email security"
+        ]
+    },
+    {
+        "id": "06-paid-time-off#intro",
+        "source": "06-paid-time-off.md",
+        "text": "Paid Time Off (PTO) > Intro PTO is paid time away from work for vacation, personal matters or rest. It is separate from\nsick leave and parental leave.",
+        "archived": false,
+        "context": "This chunk is the introductory section of the Paid Time Off (PTO) policy, defining PTO as paid time away from work for vacation, personal matters, or rest and distinguishing it from sick leave and parental leave.",
+        "keywords": [
+            "PTO",
+            "paid time off",
+            "introduction",
+            "vacation",
+            "personal matters",
+            "rest",
+            "sick leave",
+            "parental leave",
+            "definition"
+        ]
+    },
+    {
+        "id": "06-paid-time-off#how-much-pto-you-get",
+        "source": "06-paid-time-off.md",
+        "text": "Paid Time Off (PTO) > How much PTO you get PTO accrues every pay period, based on your years of service:: ---.\nPTO accrues every pay period, based on your years of service:: 0\u20132 years.\nPTO accrues every pay period, based on your years of service:: 3\u20135 years.\nPTO accrues every pay period, based on your years of service:: 6 or more years.",
+        "archived": false,
+        "context": "This chunk comes from the Paid Time Off (PTO) policy section titled 'How much PTO you get' and shows how annual PTO entitlement tiers (0\u20132 years, 3\u20135 years, 6 or more years of service) accrue each pay period based on years of service.",
+        "keywords": [
+            "PTO",
+            "paid time off",
+            "accrual",
+            "years of service",
+            "PTO days per year",
+            "vacation entitlement",
+            "pay period",
+            "PTO tiers"
+        ]
+    },
+    {
+        "id": "06-paid-time-off#carryover",
+        "source": "06-paid-time-off.md",
+        "text": "Paid Time Off (PTO) > Carryover You may carry over up to 5 unused PTO days into the next calendar year. Any unused days above\n5 are lost on January 1. Unused PTO is not paid out, except where local law requires it.",
+        "archived": false,
+        "context": "This chunk is from the Paid Time Off (PTO) policy, in the Carryover section, and explains how many unused PTO days can roll over into the next calendar year, when excess days are forfeited, and that unused PTO is generally not paid out.",
+        "keywords": [
+            "PTO carryover",
+            "unused PTO days",
+            "carry over 5 days",
+            "January 1 forfeiture",
+            "PTO payout",
+            "unused PTO not paid out",
+            "local law PTO payout",
+            "paid time off policy"
+        ]
+    },
+    {
+        "id": "06-paid-time-off#requesting-pto",
+        "source": "06-paid-time-off.md",
+        "text": "Paid Time Off (PTO) > Requesting PTO Request PTO in the HR portal. For absences of 3 or more consecutive working days, submit your\nrequest at least two weeks in advance. Your manager approves or declines within three working\ndays.",
+        "archived": false,
+        "context": "This chunk is from the Paid Time Off (PTO) policy, in the 'Requesting PTO' section, and explains the HR portal request process, the two-week advance notice required for absences of 3 or more consecutive working days, and the three-working-day manager approval window.",
+        "keywords": [
+            "PTO request",
+            "HR portal",
+            "advance notice",
+            "two weeks",
+            "3 consecutive working days",
+            "manager approval",
+            "three working days",
+            "Requesting PTO"
+        ]
+    },
+    {
+        "id": "04-merit-cycle-2026#intro",
+        "source": "04-merit-cycle-2026.md",
+        "text": "Merit Cycle 2026 > Intro The merit cycle is the annual process for base salary increases. This page describes Merit\nCycle 2026, which replaces all earlier merit cycle rules.",
+        "archived": false,
+        "context": "This chunk is the introduction of the Merit Cycle 2026 page, stating that the merit cycle is the annual base salary increase process and that this 2026 version supersedes all earlier merit cycle rules.",
+        "keywords": [
+            "Merit Cycle 2026",
+            "merit cycle introduction",
+            "annual base salary increases",
+            "replaces earlier merit cycle rules",
+            "compensation policy overview"
+        ]
+    },
+    {
+        "id": "04-merit-cycle-2026#timeline",
+        "source": "04-merit-cycle-2026.md",
+        "text": "Merit Cycle 2026 > Timeline - **March 2 to March 20:** managers enter proposed increases in the compensation tool.\n- **March 23 to April 3:** calibration meetings by department.\n- **April 15:** increases become effective and appear in the next paycheck.",
+        "archived": false,
+        "context": "This chunk is from the Timeline section of the Merit Cycle 2026 page, listing the key dates for managers to enter proposed increases, calibration meetings, and when increases take effect in the paycheck.",
+        "keywords": [
+            "Merit Cycle 2026 timeline",
+            "merit increase dates",
+            "compensation tool proposed increases",
+            "calibration meetings",
+            "effective date merit increases",
+            "April 15 paycheck"
+        ]
+    },
+    {
+        "id": "04-merit-cycle-2026#budget-and-caps",
+        "source": "04-merit-cycle-2026.md",
+        "text": "Merit Cycle 2026 > Budget and caps The merit budget is 3.5% of each department's total base payroll. No individual merit increase\nmay exceed 8% of base salary. Increases above the cap need written approval from the Chief\nPeople Officer.",
+        "archived": false,
+        "context": "This chunk is from the Budget and caps section of the Merit Cycle 2026 page, stating the overall merit budget as a percentage of department base payroll, the 8% individual increase cap, and the approval needed for increases above that cap.",
+        "keywords": [
+            "Merit Cycle 2026",
+            "merit budget",
+            "3.5%",
+            "base payroll",
+            "8% cap",
+            "individual merit increase",
+            "Chief People Officer",
+            "written approval",
+            "budget and caps"
+        ]
+    },
+    {
+        "id": "04-merit-cycle-2026#who-is-eligible",
+        "source": "04-merit-cycle-2026.md",
+        "text": "Merit Cycle 2026 > Who is eligible Employees hired before January 1, 2026 with a year-end performance rating are eligible.\nEmployees on a performance improvement plan are not eligible.",
+        "archived": false,
+        "context": "This chunk comes from the 'Who is eligible' section of the Merit Cycle 2026 page and states the eligibility criteria for merit increases, including the hire-date cutoff, the year-end rating requirement, and the exclusion for employees on a performance improvement plan.",
+        "keywords": [
+            "Merit Cycle 2026",
+            "merit eligibility",
+            "eligible employees",
+            "hired before January 1, 2026",
+            "year-end performance rating",
+            "performance improvement plan",
+            "PIP exclusion",
+            "base salary increase",
+            "who is eligible"
+        ]
+    },
+    {
+        "id": "04-merit-cycle-2026#merit-guidelines",
+        "source": "04-merit-cycle-2026.md",
+        "text": "Merit Cycle 2026 > Merit guidelines Recommended increase by performance rating and compa-ratio:: ---.\nRecommended increase by performance rating and compa-ratio:: 5 Exceptional.\nRecommended increase by performance rating and compa-ratio:: 4 Exceeds.\nRecommended increase by performance rating and compa-ratio:: 3 Meets.\nRecommended increase by performance rating and compa-ratio:: 2 Partially Meets.\nRecommended increase by performance rating and compa-ratio:: 1 Below.\nRecommended increase by performance rating and compa-ratio:: Employees below their band minimum: see \"Equity adjustments\" in the Compensation Bands policy..",
+        "archived": false,
+        "context": "This chunk comes from the Merit guidelines section of the Merit Cycle 2026 document and presents the recommended merit increase percentages by performance rating (1 to 5) and compa-ratio range, along with a pointer to the Compensation Bands policy for employees below their band minimum.",
+        "keywords": [
+            "Merit Cycle 2026",
+            "merit guidelines",
+            "recommended increase",
+            "performance rating",
+            "compa-ratio",
+            "merit increase percentages",
+            "equity adjustments",
+            "Compensation Bands policy",
+            "band minimum"
+        ]
+    },
+    {
+        "id": "01-about-harborline#intro",
+        "source": "01-about-harborline.md",
+        "text": "About Harborline > Intro Harborline Software, Inc. builds scheduling and workforce-planning software for hospitals and\nclinics. The company was founded in 2014 and has about 420 employees.",
+        "archived": false,
+        "context": "This chunk is the introductory section of the 'About Harborline' document, describing what Harborline Software, Inc. does (scheduling and workforce-planning software for hospitals and clinics), when it was founded in 2014, and its approximate headcount of 420 employees.",
+        "keywords": [
+            "Harborline Software",
+            "About Harborline",
+            "scheduling software",
+            "workforce-planning software",
+            "hospitals and clinics",
+            "founded 2014",
+            "420 employees",
+            "company overview"
+        ]
+    },
+    {
+        "id": "01-about-harborline#offices",
+        "source": "01-about-harborline.md",
+        "text": "About Harborline > Offices Harborline has two offices: the headquarters in Riverton and a smaller engineering office in\nLakeport. Employees can also work remotely under the Remote Work policy.",
+        "archived": false,
+        "context": "This chunk is from the 'Offices' section of the 'About Harborline' document, describing the company's two physical locations (headquarters in Riverton and an engineering office in Lakeport) and noting that employees may also work remotely under the Remote Work policy.",
+        "keywords": [
+            "Harborline offices",
+            "Riverton headquarters",
+            "Lakeport engineering office",
+            "remote work policy",
+            "company locations",
+            "About Harborline"
+        ]
+    },
+    {
+        "id": "01-about-harborline#fiscal-year",
+        "source": "01-about-harborline.md",
+        "text": "About Harborline > Fiscal year Harborline's fiscal year runs from February 1 to January 31. When a policy mentions a \"year\"\nwithout further detail, it means the calendar year (January 1 to December 31), except for\nbudgets, which always follow the fiscal year.",
+        "archived": false,
+        "context": "This chunk comes from the 'Fiscal year' section of the 'About Harborline' document and explains that Harborline's fiscal year runs February 1 to January 31, and that policies referring to a 'year' mean the calendar year unless the context is budgets, which follow the fiscal year.",
+        "keywords": [
+            "Harborline",
+            "fiscal year",
+            "calendar year",
+            "February 1",
+            "January 31",
+            "budgets",
+            "policy year definition",
+            "About Harborline"
+        ]
+    },
+    {
+        "id": "01-about-harborline#values",
+        "source": "01-about-harborline.md",
+        "text": "About Harborline > Values - **Patients first.** Our customers care for patients; our software must never get in their way.\n- **Say it plainly.** Write and speak so that anyone can understand.\n- **Own the outcome.** Finish what you start, and ask for help early.",
+        "archived": false,
+        "context": "This chunk comes from the Values section of the 'About Harborline' document, listing the company's three core values: putting patients first, communicating plainly, and owning outcomes.",
+        "keywords": [
+            "Harborline values",
+            "patients first",
+            "say it plainly",
+            "own the outcome",
+            "company values",
+            "About Harborline"
+        ]
+    },
+    {
+        "id": "02-job-levels#intro",
+        "source": "02-job-levels.md",
+        "text": "Job Levels > Intro Every role at Harborline has a level from L1 to L6. Levels describe scope and impact, not: Level.\nEvery role at Harborline has a level from L1 to L6. Levels describe scope and impact, not: ---.\nEvery role at Harborline has a level from L1 to L6. Levels describe scope and impact, not: L1.\nEvery role at Harborline has a level from L1 to L6. Levels describe scope and impact, not: L2.\nEvery role at Harborline has a level from L1 to L6. Levels describe scope and impact, not: L3.\nEvery role at Harborline has a level from L1 to L6. Levels describe scope and impact, not: L4.\nEvery role at Harborline has a level from L1 to L6. Levels describe scope and impact, not: L5.\nEvery role at Harborline has a level from L1 to L6. Levels describe scope and impact, not: L6.\nEvery role at Harborline has a level from L1 to L6. Levels describe scope and impact, not: Non-engineering roles use the same levels with their own titles (for example, an L3 in Product.\nEvery role at Harborline has a level from L1 to L6. Levels describe scope and impact, not: is a Senior Product Manager)..",
+        "archived": false,
+        "context": "This chunk is from the Job Levels section of the Harborline document, introducing the L1 to L6 level system, which describes scope and impact rather than years of seniority, and the table mapping each level to typical engineering titles and scope.",
+        "keywords": [
+            "Harborline",
+            "job levels",
+            "L1 to L6",
+            "scope and impact",
+            "seniority",
+            "engineering titles",
+            "Associate Engineer",
+            "Senior Engineer",
+            "Principal Engineer",
+            "Distinguished Engineer",
+            "non-engineering roles",
+            "Senior Product Manager"
+        ]
+    },
+    {
+        "id": "02-job-levels#moving-between-levels",
+        "source": "02-job-levels.md",
+        "text": "Job Levels > Moving between levels Moving up a level is a promotion and follows the Promotions policy. Moving to a different job\nfamily at the same level (for example, from Engineering to Product) is a lateral move and does\nnot change pay by itself.",
+        "archived": false,
+        "context": "This chunk is from the Job Levels document at Harborline, in the 'Moving between levels' section, and explains that promotion to a higher level follows the Promotions policy while a lateral move to a different job family at the same level does not change pay by itself.",
+        "keywords": [
+            "Harborline",
+            "job levels",
+            "L1 to L6",
+            "moving between levels",
+            "promotion",
+            "Promotions policy",
+            "lateral move",
+            "job family",
+            "Engineering to Product",
+            "pay"
+        ]
+    },
+    {
+        "id": "12-promotions#when-promotions-happen",
+        "source": "12-promotions.md",
+        "text": "Promotions > When promotions happen There are two promotion windows each year: April (together with the merit cycle) and October.",
+        "archived": false,
+        "context": "This chunk is from the Promotions section of the document and states when promotions take place: there are two promotion windows per year, one in April alongside the merit cycle and one in October.",
+        "keywords": [
+            "promotion windows",
+            "April",
+            "October",
+            "merit cycle",
+            "promotion timing",
+            "when promotions happen"
+        ]
+    },
+    {
+        "id": "12-promotions#requirements",
+        "source": "12-promotions.md",
+        "text": "Promotions > Requirements - At least 12 months at your current level.\n- A year-end rating of 4 or 5 in the most recent review.\n- Promotions to L5 or L6 also require a sponsor at VP level.",
+        "archived": false,
+        "context": "This chunk is from the Promotions section of the document, under the Requirements heading, and lists the eligibility criteria an employee must meet to be promoted: at least 12 months at the current level, a year-end rating of 4 or 5, and a VP-level sponsor for promotions to L5 or L6.",
+        "keywords": [
+            "promotions",
+            "requirements",
+            "eligibility",
+            "12 months",
+            "year-end rating",
+            "sponsor",
+            "VP",
+            "L5",
+            "L6"
+        ]
+    },
+    {
+        "id": "12-promotions#promotion-increase",
+        "source": "12-promotions.md",
+        "text": "Promotions > Promotion increase A promotion comes with a base salary increase of 8% to 12%. If that is not enough to reach the\nminimum of the new level's band, the salary is raised to the band minimum instead, whichever is\nhigher.\n\nPromotion increases are separate from merit increases and do not count toward the merit cap.",
+        "archived": false,
+        "context": "This chunk is from the Promotions section of the document, under the subsection on promotion increase, and explains how base salary changes when an employee is promoted, including the 8% to 12% range, the band-minimum floor, and that promotion raises are separate from merit increases.",
+        "keywords": [
+            "promotion increase",
+            "base salary",
+            "8% to 12%",
+            "band minimum",
+            "new level band",
+            "merit increase",
+            "merit cap",
+            "promotions"
+        ]
+    },
+    {
+        "id": "13-equity#intro",
+        "source": "13-equity.md",
+        "text": "Equity (RSUs) > Intro Harborline grants restricted stock units (RSUs) to employees at L3 and above.",
+        "archived": false,
+        "context": "This chunk is the introductory section of the Equity (RSUs) part of the Harborline document, stating that restricted stock units are granted to employees at L3 and above, before the detailed new-hire grant table, vesting schedule, refresh grants, and forfeiture rules.",
+        "keywords": [
+            "Harborline",
+            "RSUs",
+            "restricted stock units",
+            "equity",
+            "L3",
+            "L3 and above",
+            "employee grants",
+            "introduction"
+        ]
+    },
+    {
+        "id": "13-equity#new-hire-grants",
+        "source": "13-equity.md",
+        "text": "Equity (RSUs) > New-hire grants Level: L3, New-hire RSU grant: 800 RSUs.\nLevel: L4, New-hire RSU grant: 1,500 RSUs.\nLevel: L5, New-hire RSU grant: 3,000 RSUs.\nLevel: L6, New-hire RSU grant: 5,500 RSUs.",
+        "archived": false,
+        "context": "This chunk from the Equity (RSUs) section of Harborline's document lists the new-hire RSU grant amounts by level, from L3 through L6, under the New-hire grants subsection.",
+        "keywords": [
+            "RSU",
+            "restricted stock units",
+            "new-hire grant",
+            "Harborline",
+            "equity",
+            "L3",
+            "L4",
+            "L5",
+            "L6",
+            "800 RSUs",
+            "1,500 RSUs",
+            "3,000 RSUs",
+            "5,500 RSUs"
+        ]
+    },
+    {
+        "id": "13-equity#vesting",
+        "source": "13-equity.md",
+        "text": "Equity (RSUs) > Vesting RSUs vest over 4 years with a 1-year cliff: 25% vests on the first anniversary of the grant,\nand the rest vests in equal quarterly installments over the following 3 years.",
+        "archived": false,
+        "context": "This chunk from Harborline's Equity (RSUs) section explains the standard vesting schedule for restricted stock units: a 4-year vest with a 1-year cliff, where 25% vests at the first anniversary and the remainder vests quarterly over the following 3 years.",
+        "keywords": [
+            "RSU vesting",
+            "vesting schedule",
+            "1-year cliff",
+            "4-year vest",
+            "quarterly installments",
+            "restricted stock units",
+            "Harborline equity"
+        ]
+    },
+    {
+        "id": "13-equity#refresh-grants",
+        "source": "13-equity.md",
+        "text": "Equity (RSUs) > Refresh grants Employees at L3 and above with a year-end rating of 4 or 5 may receive a refresh grant during\nthe merit cycle. Refresh grants follow the same vesting schedule but have no cliff.",
+        "archived": false,
+        "context": "This chunk from Harborline's Equity (RSUs) section, under the Refresh grants heading, explains which employees at L3 and above with a year-end rating of 4 or 5 may receive a refresh grant in the merit cycle, and that these grants follow the same vesting schedule as new-hire grants but without a cliff.",
+        "keywords": [
+            "RSU refresh grants",
+            "refresh grant eligibility",
+            "year-end rating 4 or 5",
+            "merit cycle",
+            "L3 and above",
+            "RSU vesting schedule",
+            "no cliff",
+            "Harborline equity"
+        ]
+    },
+    {
+        "id": "13-equity#leaving-harborline",
+        "source": "13-equity.md",
+        "text": "Equity (RSUs) > Leaving Harborline Unvested RSUs are forfeited when employment ends.",
+        "archived": false,
+        "context": "This chunk is from the Equity (RSUs) section of Harborline's document, under the Leaving Harborline subsection, and states that unvested RSUs are forfeited when an employee's employment ends.",
+        "keywords": [
+            "RSUs",
+            "unvested RSUs",
+            "forfeited",
+            "leaving Harborline",
+            "employment ends",
+            "termination",
+            "equity",
+            "restricted stock units"
+        ]
+    }
+]

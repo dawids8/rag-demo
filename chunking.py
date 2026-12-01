@@ -13,6 +13,8 @@ class Chunk:
     source: str  # file name
     text: str  # "page title > section\n <section text>"
     archived: bool
+    context: str | None = None
+    keywords: list[str] | None = None
 
 
 def is_table(text: str) -> bool:
