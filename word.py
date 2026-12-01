@@ -3,9 +3,14 @@ import re
 from collections import Counter
 from statistics import mean
 
+import snowballstemmer
+
+_stemmer = snowballstemmer.stemmer("english")
+
 
 def tokenize(text: str) -> list[str]:
-    return re.findall(r"[a-z0-9]+", text.lower())
+    words = re.findall(r"[a-z0-9]+", text.lower())
+    return _stemmer.stemWords(words)
 
 
 def idf_table(chunk_texts: list[str]) -> dict[str, float]:
