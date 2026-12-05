@@ -3,11 +3,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from statistics import mean
 
-from sentence_transformers import SentenceTransformer
+from sentence_transformers import CrossEncoder, SentenceTransformer
 
 from eval_set import EVAL
 from hybrid import hybrid_search
 from load_chunks import load_chunks
+from rerank import rerank
 from similarity import cosine_search
 from word import bm25_search
 
@@ -28,7 +29,9 @@ class EvalResult:
 MAX_K = 5
 
 
-METHODS = ("cosine", "bm25", "hybrid")
+METHODS = ("cosine", "bm25", "hybrid", "rerank")
+model = SentenceTransformer("BAAI/bge-small-en-v1.5")
+reranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
 
 
 def run_eval(method: str = "cosine", is_contextual: bool = True) -> list[EvalResult]:
@@ -49,7 +52,6 @@ def run_eval(method: str = "cosine", is_contextual: bool = True) -> list[EvalRes
             for c in chunks
         ]
 
-    model = SentenceTransformer("BAAI/bge-small-en-v1.5")
     vectors = model.encode(texts).tolist()
 
     results = []
@@ -61,6 +63,18 @@ def run_eval(method: str = "cosine", is_contextual: bool = True) -> list[EvalRes
             top = cosine_search(q_vec, vectors, k=MAX_K)
         elif method == "bm25":
             top = bm25_search(question, texts, k=MAX_K)
+        elif method == "rerank":
+            candidates = [
+                i for i, _ in hybrid_search(q_vec, question, vectors, texts, k=20)
+            ]
+
+            top = rerank(
+                question,
+                candidates,
+                texts,
+                reranker,
+            )[:MAX_K]
+
         else:
             top = hybrid_search(q_vec, question, vectors, texts, k=MAX_K)
 
@@ -96,11 +110,14 @@ if __name__ == "__main__":
             f"{recall_at(results, 3):>5.2f} {recall_at(results, 5):>5.2f}"
         )
 
-    print("\nhybrid misses:")
-    print_misses(all_results["hybrid"])
+    # print("\nhybrid misses:")
+    # print_misses(all_results["hybrid"])
 
-    print("\n cosine misses:")
-    print_misses(all_results["cosine"])
+    # print("\n cosine misses:")
+    # print_misses(all_results["cosine"])
 
-    print("\n bm25 misses:")
-    print_misses(all_results["bm25"])
+    # print("\n bm25 misses:")
+    # print_misses(all_results["bm25"])
+
+    print("\n rerank misses:")
+    print_misses(all_results["rerank"])

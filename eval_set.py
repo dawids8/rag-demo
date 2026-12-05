@@ -11,7 +11,7 @@ EVAL = [
         ],
     },
     {
-        "q": "What are compensation band for every job level?",
+        "q": "What are the salary ranges (minimum to maximum) for each job level?",
         "expected": ["03-compensation-bands#2026-salary-bands-all-us-locations"],
     },
     {
