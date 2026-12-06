@@ -1,21 +1,14 @@
+"""Indexing step: an LLM writes context + keywords for each chunk, saved to contexts.json."""
+
 import json
-import os
 from dataclasses import asdict
-from pathlib import Path
 
 from anthropic import Anthropic
-from dotenv import load_dotenv
 from pydantic import BaseModel
 
-from load_chunks import load_chunks
-
-load_dotenv()
-
-api_key = os.environ.get("ANTHROPIC_API_KEY")
-if not api_key:
-    raise RuntimeError("ANTHROPIC_API_KEY is not set; check your .env file")
-
-client = Anthropic(api_key=api_key)
+from config import CONTEXTS_PATH, HANDBOOK_DIR, LLM_MODEL
+from corpus import load_chunks
+from models import anthropic_client
 
 INSTRUCTIONS = (
     "You will be given a document and one chunk from it. Write one or two sentences "
@@ -24,25 +17,25 @@ INSTRUCTIONS = (
 )
 
 
-class ChunkSchema(BaseModel):
+class ChunkContext(BaseModel):
     context: str
     keywords: list[str]
 
 
-def contextualize(page_text: str, chunk_text: str) -> ChunkSchema:
+def contextualize(page_text: str, chunk_text: str, client: Anthropic) -> ChunkContext:
     response = client.messages.parse(
-        model="claude-haiku-5-5",
+        model=LLM_MODEL,
         max_tokens=2048,  # at 140 it was cutting off
         system=[
             {"type": "text", "text": INSTRUCTIONS},
             {
                 "type": "text",
                 "text": f"<document>\n{page_text}\n</document>",
-                "cache_control": {"type": "ephemeral"},
-            },  # cache everything up to here
+                "cache_control": {"type": "ephemeral"},  # cache everything up to here
+            },
         ],
         messages=[{"role": "user", "content": f"<chunk>\n{chunk_text}\n</chunk>"}],
-        output_format=ChunkSchema,
+        output_format=ChunkContext,
     )
 
     if response.parsed_output is None:
@@ -51,33 +44,30 @@ def contextualize(page_text: str, chunk_text: str) -> ChunkSchema:
     return response.parsed_output
 
 
-def contextualize_to_file():
-    path = Path("data/contexts.json")
-    if path.exists():
-        print("data/contexts.json file already exists")
+def build_contexts_file() -> None:
+    """Contextualize every chunk, page by page (so each page's cached prefix is reused)."""
+    if CONTEXTS_PATH.exists():
+        print(f"{CONTEXTS_PATH} already exists")
         return
 
+    client = anthropic_client()
     chunks = load_chunks()
-    page_texts = {}
+    page_texts: dict[str, str] = {}
 
     for chunk in chunks:
-        chunk_source = chunk.source
-        if chunk_source not in page_texts:
-            page_texts[chunk_source] = Path(f"data/handbook/{chunk_source}").read_text(
+        if chunk.source not in page_texts:
+            page_texts[chunk.source] = (HANDBOOK_DIR / chunk.source).read_text(
                 encoding="utf-8"
             )
 
-        res = contextualize(page_texts[chunk_source], chunk.text)
-        chunk.context = res.context
-        chunk.keywords = res.keywords
+        result = contextualize(page_texts[chunk.source], chunk.text, client)
+        chunk.context = result.context
+        chunk.keywords = result.keywords
 
-    with open("data/contexts.json", "w", encoding="utf-8") as file:
-        json.dump(chunks, file, default=asdict, indent=4)
-
-
-def main():
-    contextualize_to_file()
+    CONTEXTS_PATH.write_text(
+        json.dumps([asdict(c) for c in chunks], indent=4), encoding="utf-8"
+    )
 
 
 if __name__ == "__main__":
-    main()
+    build_contexts_file()

@@ -1,20 +1,22 @@
+"""Split handbook pages into chunks: one per `##` section, with a breadcrumb."""
+
 import re
 from dataclasses import dataclass
-
-
-def slugify(s: str) -> str:
-    s = "".join(c if c.isalnum() else "-" for c in s.lower())
-    return re.sub(r"-+", "-", s).strip("-")  # collapse "--" and trim the ends
 
 
 @dataclass
 class Chunk:
     id: str  # e.g. "06-paid-time-off#carryover"
-    source: str  # file name
-    text: str  # "page title > section\n <section text>"
+    source: str  # file name, e.g. "06-paid-time-off.md"
+    text: str  # "Page title > Section <section text>"
     archived: bool
-    context: str | None = None
-    keywords: list[str] | None = None
+    context: str | None = None  # filled in by contextualize.py
+    keywords: list[str] | None = None  # filled in by contextualize.py
+
+
+def slugify(text: str) -> str:
+    text = "".join(c if c.isalnum() else "-" for c in text.lower())
+    return re.sub(r"-+", "-", text).strip("-")  # collapse "--" and trim the ends
 
 
 def is_table(text: str) -> bool:
@@ -22,48 +24,47 @@ def is_table(text: str) -> bool:
 
 
 def table_to_sentences(table: str) -> str:
+    """Turn each Markdown table row into "Header: value, …." so words sit next to numbers."""
     rows = [
         [cell.strip() for cell in line.strip().strip("|").split("|")]
         for line in table.strip().splitlines()
         if line.strip()
     ]
-
     headers = rows[0]
 
     return "\n".join(
-        ", ".join(f"{header}: {value}" for header, value in zip(headers, value_row))
-        + "."
-        for value_row in rows[2:]
+        ", ".join(f"{header}: {value}" for header, value in zip(headers, row)) + "."
+        for row in rows[2:]  # rows[1] is the |---| separator
     )
 
 
 def chunk_markdown(source: str, markdown: str) -> list[Chunk]:
-    chunks = []
-    file_name = source.split(".")[0].strip()
+    chunks: list[Chunk] = []
+    page_id = source.split(".")[0].strip()
     sections = re.split(r"(?=^#{1,2}\s)", markdown, flags=re.MULTILINE)
     sections = [s.strip() for s in sections if s.strip()]
     page_title = None
-    is_archived = False
+    archived = False
 
     for section in sections:
-        title, _, text = section.partition("\n")
-        title = title.lstrip("#").strip()
-        text = text.strip()
-        header = title
+        heading, _, body = section.partition("\n")
+        heading = heading.lstrip("#").strip()
+        body = body.strip()
+        section_title = heading
 
-        if page_title is None:
-            page_title = title
-            header = "Intro"
-            is_archived = "ARCHIVED" in page_title
+        if page_title is None:  # the "# Title" section
+            page_title = heading
+            section_title = "Intro"
+            archived = "ARCHIVED" in page_title
 
-        if not text:
+        if not body:  # a heading with nothing under it is not a chunk
             continue
 
-        if is_table(text):
-            text = table_to_sentences(text)
+        if is_table(body):
+            body = table_to_sentences(body)
 
-        text = page_title + " > " + header + " " + text
-        normalized_id = file_name + "#" + slugify(header)
-        chunks.append(Chunk(normalized_id, source, text, is_archived))
+        text = page_title + " > " + section_title + " " + body
+        chunk_id = page_id + "#" + slugify(section_title)
+        chunks.append(Chunk(chunk_id, source, text, archived))
 
     return chunks

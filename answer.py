@@ -1,18 +1,21 @@
+"""Generation: answer a question from retrieved chunks, citing the chunk ids used."""
+
 from anthropic import Anthropic
 from pydantic import BaseModel
 
 from chunking import Chunk
+from config import LLM_MODEL
 
 INSTRUCTIONS = (
-    "You're reponsible for creating answers for given user's questions "
-    "only from the provided chunks. If these chunks doesn't answer the question - say briefly that the handbook doesn't cover it"
-    "empty citations are fine for I can't answer"
+    "Answer the user's question using only the provided chunks. "
+    "If the chunks don't answer it, say briefly that the handbook doesn't cover it. "
+    "Cite the id of every chunk you used; citations may be empty only when you can't answer."
 )
 
 
 class Answer(BaseModel):
     answer: str
-    citations: list[str]
+    citations: list[str]  # chunk ids
 
 
 def answer_question(question: str, chunks: list[Chunk], client: Anthropic) -> Answer:
@@ -21,22 +24,17 @@ def answer_question(question: str, chunks: list[Chunk], client: Anthropic) -> An
     )
 
     response = client.messages.parse(
-        model="claude-haiku-5-5",
+        model=LLM_MODEL,
         max_tokens=2048,
         system=[
             {"type": "text", "text": INSTRUCTIONS},
-            {
-                "type": "text",
-                "text": chunks_context,
-            },
+            {"type": "text", "text": chunks_context},
         ],
         messages=[{"role": "user", "content": question}],
         output_format=Answer,
     )
 
-    parsed_output = response.parsed_output
-
-    if parsed_output is None:
+    if response.parsed_output is None:
         raise RuntimeError(f"no valid output (stop_reason={response.stop_reason})")
 
-    return parsed_output
+    return response.parsed_output
