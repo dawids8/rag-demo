@@ -1,29 +1,52 @@
 # from evaluate import recall_at, run_eval
-from hybrid import rrf
+import json
+import os
+from pathlib import Path
+
+from anthropic import Anthropic
+from dotenv import load_dotenv
+from sentence_transformers import CrossEncoder, SentenceTransformer
+
+from answer import answer_question
+from hybrid import hybrid_search
+from load_chunks import load_chunks
+from rerank import rerank
+
+load_dotenv()
+
+api_key = os.environ.get("ANTHROPIC_API_KEY")
+if not api_key:
+    raise RuntimeError("ANTHROPIC_API_KEY is not set; check your .env file")
+
+client = Anthropic(api_key=api_key)
 
 
 def main():
-    # results = run_eval()
-    # single = [r for r in results if len(r.expected) == 1]
-    # print(f"recall@1 (single answers): {recall_at(single, 1):.2f}")
+    model = SentenceTransformer("BAAI/bge-small-en-v1.5")
+    reranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
 
-    # for k in (1, 3, 5):
-    #     print(f"recall@{k}: {recall_at(results, k):.2f}")
+    chunks = load_chunks()
+    chunks_context = {
+        x["id"]: x
+        for x in json.loads(Path("data/contexts.json").read_text(encoding="utf-8"))
+    }
 
-    # for r in results:
-    #     if not any(x in r.received[:1] for x in r.expected):
-    #         print(f"MISS @1  {r.question}")
-    #         print(f"         expected: {r.expected}")
-    #         print(f"         got:      {r.received[0]}")
+    texts = [
+        f"{chunks_context[c.id]['context']}\n{c.text}\nKeywords: {', '.join(chunks_context[c.id]['keywords'])}"
+        for c in chunks
+    ]
 
-    # chunks = load_chunks()
-    # chunk_texts = [chunk.text for chunk in chunks]
-    # bm25_results = bm25_search("What's the minimum salary for L4?", chunk_texts, 2)
-    # for r in bm25_results:
-    #     print(f"chunk index: {chunks[r[0]].id}, score: {r[1]}")
+    vectors = model.encode(texts).tolist()
 
-    for x in rrf([[0, 1, 2], [2, 0, 3]]):
-        print(x)
+    query = "What's the best pizza in New Jersey?"
+    q_vec = model.encode(query).tolist()
+
+    hybrid_res = hybrid_search(q_vec, query, vectors, texts, 20)
+    candidates = [i for i, _ in hybrid_res]
+    top = rerank(query, candidates, texts, reranker)
+    top_chunks = [chunks[i] for i, _ in top]
+
+    print(answer_question(query, top_chunks, client))
 
 
 if __name__ == "__main__":

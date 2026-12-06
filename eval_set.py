@@ -1,5 +1,9 @@
 EVAL = [
     {
+        "q": "Do hybrid employees get monthly $50 stipend?",
+        "expected": ["10-expenses#remote-equipment"],
+    },
+    {
         "q": "How many PTO days can I carry over?",
         "expected": ["06-paid-time-off#carryover"],
     },

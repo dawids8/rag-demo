@@ -110,14 +110,5 @@ if __name__ == "__main__":
             f"{recall_at(results, 3):>5.2f} {recall_at(results, 5):>5.2f}"
         )
 
-    # print("\nhybrid misses:")
-    # print_misses(all_results["hybrid"])
-
-    # print("\n cosine misses:")
-    # print_misses(all_results["cosine"])
-
-    # print("\n bm25 misses:")
-    # print_misses(all_results["bm25"])
-
     print("\n rerank misses:")
     print_misses(all_results["rerank"])
