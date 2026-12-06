@@ -76,14 +76,14 @@ def print_misses(results: list[EvalResult]) -> None:
 
 
 if __name__ == "__main__":
-    print(f"{'method':8} {'singles@1':>9} {'@1':>5} {'@3':>5} {'@5':>5}")
+    print(f"{'method':8} {'@1 (singles)':>12} {'@3':>5} {'@5':>5}")
     all_results = {}
     for method in METHODS:
         results = run_eval(method)
         all_results[method] = results
         singles = [r for r in results if len(r.expected) == 1]
         print(
-            f"{method:8} {recall_at(singles, 1):>9.2f} {recall_at(results, 1):>5.2f} "
+            f"{method:8} {recall_at(singles, 1):>12.2f} "
             f"{recall_at(results, 3):>5.2f} {recall_at(results, 5):>5.2f}"
         )
 
