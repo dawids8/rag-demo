@@ -23,19 +23,49 @@ def is_table(text: str) -> bool:
     return bool(re.search(r"^\s*\|.+\|\s*$", text, re.MULTILINE))
 
 
-def table_to_sentences(table: str) -> str:
-    """Turn each Markdown table row into "Header: value, …." so words sit next to numbers."""
-    rows = [
-        [cell.strip() for cell in line.strip().strip("|").split("|")]
-        for line in table.strip().splitlines()
-        if line.strip()
-    ]
+def _is_table_line(line: str) -> bool:
+    return line.strip().startswith("|")
+
+
+def _is_separator_row(cells: list[str]) -> bool:
+    """The |---|:---:| line under a table header."""
+    return all(cell and set(cell) <= set("-: ") for cell in cells)
+
+
+def _rows_to_sentences(table_lines: list[str]) -> str:
+    """One Markdown table -> one "Header: value, …." sentence per data row."""
+    rows = [[cell.strip() for cell in line.strip().strip("|").split("|")] for line in table_lines]
     headers = rows[0]
 
     return "\n".join(
         ", ".join(f"{header}: {value}" for header, value in zip(headers, row)) + "."
-        for row in rows[2:]  # rows[1] is the |---| separator
+        for row in rows[1:]
+        if not _is_separator_row(row)
     )
+
+
+def table_to_sentences(text: str) -> str:
+    """Rewrite every Markdown table in `text` as sentences, so words sit next to numbers.
+
+    Only the table lines are converted: prose before, between or after tables is kept as is.
+    """
+    out: list[str] = []
+    table: list[str] = []
+
+    def flush_table() -> None:
+        if table:
+            out.append(_rows_to_sentences(table))
+            table.clear()
+
+    for line in text.splitlines():
+        if _is_table_line(line):
+            table.append(line)
+        else:
+            flush_table()
+            out.append(line)
+    flush_table()
+
+    return "\n".join(out)
 
 
 def chunk_markdown(source: str, markdown: str) -> list[Chunk]:
