@@ -1,6 +1,7 @@
 """Generation: answer a question from retrieved chunks, citing the chunk ids used."""
 
 from anthropic import Anthropic
+from anthropic.types import Usage
 from pydantic import BaseModel
 
 from chunking import Chunk
@@ -18,7 +19,10 @@ class Answer(BaseModel):
     citations: list[str]  # chunk ids
 
 
-def answer_question(question: str, chunks: list[Chunk], client: Anthropic) -> Answer:
+def generate_answer(
+    question: str, chunks: list[Chunk], client: Anthropic
+) -> tuple[Answer, Usage]:
+    """Answer from the given chunks; also return the call's token usage (for evals)."""
     chunks_context = "\n\n".join(
         f'<chunk id="{c.id}">\n{c.text}\n</chunk>' for c in chunks
     )
@@ -37,4 +41,9 @@ def answer_question(question: str, chunks: list[Chunk], client: Anthropic) -> An
     if response.parsed_output is None:
         raise RuntimeError(f"no valid output (stop_reason={response.stop_reason})")
 
-    return response.parsed_output
+    return response.parsed_output, response.usage
+
+
+def answer_question(question: str, chunks: list[Chunk], client: Anthropic) -> Answer:
+    answer, _ = generate_answer(question, chunks, client)
+    return answer

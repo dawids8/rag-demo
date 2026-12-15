@@ -1,9 +1,12 @@
+"""A ReAct agent over the handbook: the model decides when and what to search."""
+
+from dataclasses import dataclass
+
 from anthropic.types import MessageParam, ToolParam, ToolResultBlockParam
 
 from config import LLM_MODEL
-from corpus import index_texts, load_chunks
-from models import anthropic_client, embedding_model, reranker_model
-from rerank import rerank_search
+from models import anthropic_client
+from retrieval import retrieve
 
 TOOLS: list[ToolParam] = [
     {
@@ -19,7 +22,7 @@ TOOLS: list[ToolParam] = [
 ]
 
 SYSTEM = (
-    "Answer questions about the Harborline handbook using only search_docs topults. "
+    "Answer questions about the Harborline handbook using only search_docs results. "
     "Before each search, briefly state what you are looking for. "
     "Cite chunk ids in square brackets, e.g. [06-paid-time-off#carryover]. "
     "If the handbook doesn't cover it, say so."
@@ -27,30 +30,19 @@ SYSTEM = (
 
 MAX_STEPS = 5
 
-model = embedding_model()
-chunks = load_chunks()
-texts = index_texts(chunks)
-vectors = model.encode(texts).tolist()
+
+@dataclass
+class AgentRun:
+    answer: str
+    finished: bool  # False when MAX_STEPS ran out
+    steps: int  # LLM calls
+    searches: int  # search_docs calls
+    input_tokens: int
+    output_tokens: int
 
 
-def search_docs(query: str) -> list[tuple[str, str]]:
-    query_vec = model.encode(query).tolist()
-
-    top = rerank_search(
-        query,
-        query_vec,
-        vectors,
-        texts,
-        reranker_model(),
-        k=5,
-        depth=20,
-    )
-
-    return [(chunks[i].id, chunks[i].text) for i, _ in top]
-
-
-def format_results(results: list[tuple[str, str]]) -> str:
-    return "\n\n".join(f"[{chunk_id}]\n{text}" for chunk_id, text in results)
+def search_docs(query: str) -> str:
+    return "\n\n".join(f"[{c.id}]\n{c.text}" for c in retrieve(query))
 
 
 def run_tool(block) -> ToolResultBlockParam:
@@ -65,15 +57,12 @@ def run_tool(block) -> ToolResultBlockParam:
             "content": 'search_docs needs {"query": "<text>"}',
         }
 
-    return {
-        "type": "tool_result",
-        "tool_use_id": block.id,
-        "content": format_results(search_docs(query)),
-    }
+    return {"type": "tool_result", "tool_use_id": block.id, "content": search_docs(query)}
 
 
-def run_agent(question: str) -> str:
+def run_agent(question: str, verbose: bool = True) -> AgentRun:
     messages: list[MessageParam] = [{"role": "user", "content": question}]
+    steps = searches = input_tokens = output_tokens = 0
 
     for _ in range(MAX_STEPS):
         response = anthropic_client().messages.create(
@@ -83,32 +72,40 @@ def run_agent(question: str) -> str:
             tools=TOOLS,
             messages=messages,
         )
+        steps += 1
+        input_tokens += response.usage.input_tokens
+        output_tokens += response.usage.output_tokens
 
-        for block in response.content:
-            if block.type == "text":
-                print(f"THOUGHT: {block.text}")
-            elif block.type == "tool_use":
-                print(f"ACTION: {block.name}({block.input})")
+        if verbose:
+            for block in response.content:
+                if block.type == "text":
+                    print(f"THOUGHT: {block.text}")
+                elif block.type == "tool_use":
+                    print(f"ACTION:  {block.name}({block.input})")
 
-        if response.stop_reason != "tool_use":
-            return "Answer: ".join(b.text for b in response.content if b.type == "text")
+        if response.stop_reason != "tool_use":  # no tool requested -> final answer
+            answer = "".join(b.text for b in response.content if b.type == "text")
+            return AgentRun(answer, True, steps, searches, input_tokens, output_tokens)
+
+        tool_results = [run_tool(b) for b in response.content if b.type == "tool_use"]
+        searches += len(tool_results)
 
         messages.append({"role": "assistant", "content": response.content})
-        messages.append(
-            {
-                "role": "user",
-                "content": [
-                    run_tool(b) for b in response.content if b.type == "tool_use"
-                ],
-            }
-        )
+        messages.append({"role": "user", "content": tool_results})
 
-    return "Stopped: step limit reached without an answer."
+    return AgentRun(
+        "Stopped: step limit reached without an answer.",
+        False, steps, searches, input_tokens, output_tokens,
+    )
 
 
 if __name__ == "__main__":
-    print(
-        run_agent(
-            "What's the recommended increase, and how are employees below their band handled?"
-        )
+    import sys
+
+    question = " ".join(sys.argv[1:]) or (
+        "What's the recommended increase, and how are employees below their band handled?"
     )
+    run = run_agent(question)
+    print(f"\nANSWER: {run.answer}")
+    print(f"steps={run.steps} searches={run.searches} "
+          f"tokens={run.input_tokens}+{run.output_tokens}")
