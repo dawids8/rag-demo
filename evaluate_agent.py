@@ -1,17 +1,19 @@
-"""Answer-level eval: the fixed pipeline vs the ReAct agent, each question run RUNS times.
+"""Answer-level eval: pipeline vs decomposition workflow vs ReAct agent.
 
-For every run we record whether the final answer contains all `must_include` facts,
-how many LLM calls and searches it took, tokens, and time. Run: uv run evaluate_agent.py [runs]
+Each question runs RUNS times per method. A run passes when the final answer contains every
+`must_include` fact. Run:  uv run evaluate_agent.py [runs] [normal|hard|all]
 """
 
 import sys
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 from statistics import mean
 
 from agent import run_agent
 from answer import generate_answer
-from eval_set import EVAL
+from decompose import run_decompose
+from eval_set import EVAL, HARD_EVAL
 from models import anthropic_client
 from retrieval import retrieve
 
@@ -27,17 +29,23 @@ OFF_TOPIC = {
 @dataclass
 class RunStats:
     answer: str
-    passed: bool
     missing: list[str]  # must_include facts not found in the answer
-    steps: int  # LLM calls
+    llm_calls: int
     searches: int
     input_tokens: int
     output_tokens: int
     seconds: float
 
     @property
+    def passed(self) -> bool:
+        return not self.missing
+
+    @property
     def tokens(self) -> int:
         return self.input_tokens + self.output_tokens
+
+
+# ---------- checking answers ----------
 
 
 def norm(text: str) -> str:
@@ -50,108 +58,122 @@ def check(answer: str, facts: list[str]) -> list[str]:
     return [f for f in facts if norm(f) not in norm(answer)]
 
 
-def run_pipeline_once(question: str, facts: list[str]) -> RunStats:
+# ---------- the three methods, one run each ----------
+
+
+def run_pipeline(question: str, facts: list[str]) -> RunStats:
     start = time.perf_counter()
-    chunks = retrieve(question)
-    answer, usage = generate_answer(question, chunks, anthropic_client())
-    missing = check(answer.answer, facts)
+    answer, usage = generate_answer(question, retrieve(question), anthropic_client())
     return RunStats(
-        answer.answer,
-        not missing,
-        missing,
-        1,
-        1,
-        usage.input_tokens,
-        usage.output_tokens,
-        time.perf_counter() - start,
+        answer=answer.answer,
+        missing=check(answer.answer, facts),
+        llm_calls=1,
+        searches=1,
+        input_tokens=usage.input_tokens,
+        output_tokens=usage.output_tokens,
+        seconds=time.perf_counter() - start,
     )
 
 
-def run_agent_once(question: str, facts: list[str]) -> RunStats:
+def run_decomposition(question: str, facts: list[str]) -> RunStats:
+    start = time.perf_counter()
+    run = run_decompose(question)
+    return RunStats(
+        answer=run.answer,
+        missing=check(run.answer, facts),
+        llm_calls=2,
+        searches=len(run.sub_questions),
+        input_tokens=run.input_tokens,
+        output_tokens=run.output_tokens,
+        seconds=time.perf_counter() - start,
+    )
+
+
+def run_agentic(question: str, facts: list[str]) -> RunStats:
     start = time.perf_counter()
     run = run_agent(question, verbose=False)
-    missing = check(run.answer, facts) if run.finished else ["<no answer>"]
     return RunStats(
-        run.answer,
-        not missing,
-        missing,
-        run.steps,
-        run.searches,
-        run.input_tokens,
-        run.output_tokens,
-        time.perf_counter() - start,
+        answer=run.answer,
+        missing=check(run.answer, facts) if run.finished else ["<no answer>"],
+        llm_calls=run.steps,
+        searches=run.searches,
+        input_tokens=run.input_tokens,
+        output_tokens=run.output_tokens,
+        seconds=time.perf_counter() - start,
     )
 
 
-def safe(fn, question: str, facts: list[str]) -> RunStats:
-    """One failed API call shouldn't stop a 160-run eval: record it as a failed run."""
+METHODS: dict[str, Callable[[str, list[str]], RunStats]] = {
+    "pipeline": run_pipeline,
+    "decompose": run_decomposition,
+    "agent": run_agentic,
+}
+
+
+def safe(method: Callable[[str, list[str]], RunStats], question: str, facts: list[str]) -> RunStats:
+    """One failed API call shouldn't stop the whole eval: record it as a failed run."""
     try:
-        return fn(question, facts)
+        return method(question, facts)
     except Exception as e:  # noqa: BLE001
-        return RunStats(f"ERROR: {e}", False, ["<error>"], 0, 0, 0, 0, 0.0)
+        return RunStats(f"ERROR: {e}", ["<error>"], 0, 0, 0, 0, 0.0)
 
 
-def main(runs: int) -> None:
-    items = [*EVAL, OFF_TOPIC]
-    results: list[tuple[str, list[RunStats], list[RunStats]]] = []
+# ---------- running and reporting ----------
 
+Results = dict[str, dict[str, list[RunStats]]]  # question -> method -> runs
+
+
+def run_all(items: list[dict], runs: int) -> Results:
+    results: Results = {}
     for n, item in enumerate(items, start=1):
-        q, facts = item["q"], item["must_include"]
-        print(f"[{n}/{len(items)}] {q}", flush=True)
-        pipeline = [safe(run_pipeline_once, q, facts) for _ in range(runs)]
-        agent = [safe(run_agent_once, q, facts) for _ in range(runs)]
-        results.append((q, pipeline, agent))
+        print(f"[{n}/{len(items)}] {item['q']}", flush=True)
+        results[item["q"]] = {
+            name: [safe(method, item["q"], item["must_include"]) for _ in range(runs)]
+            for name, method in METHODS.items()
+        }
+    return results
 
-    def passes(rs: list[RunStats]) -> int:
-        return sum(r.passed for r in rs)
 
-    print()
-    header = (
-        f"{'question':38} {'pipe':>5} {'agent':>5} {'all':>4} {'steps':>5} "
-        f"{'srch':>4} {'tokens pipe→agent':>18} {'sec pipe→agent':>15}"
-    )
-    print(header)
-    print("-" * len(header))
-    for q, pipe, agent in results:
-        print(
-            f"{q[:38]:38} {passes(pipe)}/{runs:<3} {passes(agent)}/{runs:<3} "
-            f"{'✓' if passes(agent) == runs else '✗':>4} "
-            f"{mean(r.steps for r in agent):>5.1f} {mean(r.searches for r in agent):>4.1f} "
-            f"{mean(r.tokens for r in pipe):>8,.0f} → {mean(r.tokens for r in agent):<7,.0f} "
-            f"{mean(r.seconds for r in pipe):>6.1f} → {mean(r.seconds for r in agent):<6.1f}"
-        )
+def passes(runs: list[RunStats]) -> int:
+    return sum(r.passed for r in runs)
 
-    all_pipe = [r for _, p, _ in results for r in p]
-    all_agent = [r for _, _, a in results for r in a]
-    print("-" * len(header))
-    print(
-        f"pass rate      pipeline {passes(all_pipe) / len(all_pipe):.0%}   "
-        f"agent {passes(all_agent) / len(all_agent):.0%}"
-    )
-    print(
-        f"all {runs} passed   pipeline {sum(passes(p) == runs for _, p, _ in results)}/{len(results)}"
-        f"   agent {sum(passes(a) == runs for _, _, a in results)}/{len(results)} questions"
-    )
-    print(
-        f"avg tokens     pipeline {mean(r.tokens for r in all_pipe):,.0f}   "
-        f"agent {mean(r.tokens for r in all_agent):,.0f}"
-    )
-    print(
-        f"avg seconds    pipeline {mean(r.seconds for r in all_pipe):.1f}   "
-        f"agent {mean(r.seconds for r in all_agent):.1f}"
-    )
 
-    print(
-        "\nFailures (first per question and method) — check by hand: real error or too-strict fact?"
-    )
-    for q, pipe, agent in results:
-        for label, rs in (("pipeline", pipe), ("agent", agent)):
-            failed = next((r for r in rs if not r.passed), None)
+def print_report(results: Results, runs: int) -> None:
+    names = list(METHODS)
+
+    print(f"\n{'question':40}" + "".join(f"{n:>11}" for n in names) + "   tokens: " + " / ".join(names))
+    for question, by_method in results.items():
+        cells = "".join(f"{f'{passes(by_method[n])}/{runs}':>11}" for n in names)
+        tokens = " / ".join(f"{mean(r.tokens for r in by_method[n]):,.0f}" for n in names)
+        print(f"{question[:40]:40}{cells}   {tokens}")
+
+    print(f"\n{'totals':14}" + "".join(f"{n:>11}" for n in names))
+    for label, value in [
+        ("pass rate", lambda rs, _: f"{passes(rs) / len(rs):.0%}"),
+        (f"all {runs} pass", lambda _, n: f"{sum(passes(q[n]) == runs for q in results.values())}/{len(results)}"),
+        ("llm calls", lambda rs, _: f"{mean(r.llm_calls for r in rs):.1f}"),
+        ("searches", lambda rs, _: f"{mean(r.searches for r in rs):.1f}"),
+        ("tokens", lambda rs, _: f"{mean(r.tokens for r in rs):,.0f}"),
+        ("seconds", lambda rs, _: f"{mean(r.seconds for r in rs):.1f}"),
+    ]:
+        all_runs = {n: [r for q in results.values() for r in q[n]] for n in names}
+        print(f"{label:14}" + "".join(f"{value(all_runs[n], n):>11}" for n in names))
+
+    print("\nFailures (first per question and method): real error, or too-strict fact?")
+    for question, by_method in results.items():
+        for name in names:
+            failed = next((r for r in by_method[name] if not r.passed), None)
             if failed:
-                print(
-                    f"\n✗ {label}: {q}\n  missing: {failed.missing}\n  answer:  {failed.answer[:300]}"
-                )
+                print(f"\n✗ {name}: {question}\n  missing: {failed.missing}\n  answer:  {failed.answer[:300]}")
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else RUNS)
+    args = sys.argv[1:]
+    runs = int(args[0]) if args and args[0].isdigit() else RUNS
+    which = next((a for a in args if a in ("normal", "hard", "all")), "normal")
+
+    sets = {"normal": [*EVAL, OFF_TOPIC], "hard": HARD_EVAL}
+    for name, items in sets.items():
+        if which in (name, "all"):
+            print(f"\n===== {name} set ({len(items)} questions) =====")
+            print_report(run_all(items, runs), runs)
