@@ -7,7 +7,7 @@ Each question runs RUNS times per method. A run passes when the final answer con
 import sys
 import time
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from statistics import mean
 
 from agent import run_agent
@@ -35,6 +35,7 @@ class RunStats:
     input_tokens: int
     output_tokens: int
     seconds: float
+    queries: list[str] = field(default_factory=list)  # what was searched, for debugging failures
 
     @property
     def passed(self) -> bool:
@@ -69,6 +70,7 @@ def run_pipeline(question: str, facts: list[str]) -> RunStats:
         missing=check(answer.answer, facts),
         llm_calls=1,
         searches=1,
+        queries=[question],
         input_tokens=usage.input_tokens,
         output_tokens=usage.output_tokens,
         seconds=time.perf_counter() - start,
@@ -83,6 +85,7 @@ def run_decomposition(question: str, facts: list[str]) -> RunStats:
         missing=check(run.answer, facts),
         llm_calls=2,
         searches=len(run.sub_questions),
+        queries=run.sub_questions,
         input_tokens=run.input_tokens,
         output_tokens=run.output_tokens,
         seconds=time.perf_counter() - start,
@@ -97,6 +100,22 @@ def run_agentic(question: str, facts: list[str]) -> RunStats:
         missing=check(run.answer, facts) if run.finished else ["<no answer>"],
         llm_calls=run.steps,
         searches=run.searches,
+        queries=run.queries,
+        input_tokens=run.input_tokens,
+        output_tokens=run.output_tokens,
+        seconds=time.perf_counter() - start,
+    )
+
+
+def run_agentic_reflect(question: str, facts: list[str]) -> RunStats:
+    start = time.perf_counter()
+    run = run_agent(question, verbose=False, reflection=True)
+    return RunStats(
+        answer=run.answer,
+        missing=check(run.answer, facts) if run.finished else ["<no answer>"],
+        llm_calls=run.steps,
+        searches=run.searches,
+        queries=run.queries,
         input_tokens=run.input_tokens,
         output_tokens=run.output_tokens,
         seconds=time.perf_counter() - start,
@@ -107,6 +126,7 @@ METHODS: dict[str, Callable[[str, list[str]], RunStats]] = {
     "pipeline": run_pipeline,
     "decompose": run_decomposition,
     "agent": run_agentic,
+    "agent+refl": run_agentic_reflect,
 }
 
 
@@ -164,7 +184,10 @@ def print_report(results: Results, runs: int) -> None:
         for name in names:
             failed = next((r for r in by_method[name] if not r.passed), None)
             if failed:
-                print(f"\n✗ {name}: {question}\n  missing: {failed.missing}\n  answer:  {failed.answer[:300]}")
+                print(f"\n✗ {name}: {question}")
+                print(f"  missing: {failed.missing}")
+                print(f"  queries: {failed.queries}")
+                print(f"  answer:  {failed.answer[:300]}")
 
 
 if __name__ == "__main__":
